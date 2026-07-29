@@ -104,7 +104,7 @@ better-calibrated, more moderate thresholds.
 ## Repository Structure
 ```
 Project_Fraud/
-├── data/split/                       # train.csv, val.csv, test.csv , trainval.csv (data.zip)
+├── data/split/                       # train.csv, val.csv, trainval.csv, test.csv 
 ├── model/                            # saved model pickles
 ├── notebooks/
 │   └── EDA.ipynb
