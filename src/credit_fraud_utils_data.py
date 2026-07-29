@@ -11,24 +11,13 @@ def load_data(path):
     return pd.read_csv(path)
 
 
-def clean_data(df):
-    """
-    Drop rows with missing Amount and log-transform Amount (right-skewed,
-    per the EDA notebook).
-    """
-    df = df.copy()
-    df.dropna(subset=["Amount"], inplace=True)
-    df["Amount"] = np.log1p(df["Amount"])
-    return df
-
-
-
 def prepare_data(df):
     """
     Engineer Hour_of_day from Time and drop the now-unneeded raw Time
     column (raw seconds-since-start has no real-world meaning on its own).
     """
     df = df.copy()
+    df["Amount"] = np.log1p(df["Amount"])
     df["Hour_of_day"] = ((df["Time"] / 3600) % 24).astype(int)
     df.drop(columns=["Time"], inplace=True)
     return df

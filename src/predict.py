@@ -1,5 +1,5 @@
 from credit_fraud_utils_eval import compute_metrics, compute_pr_auc
-from credit_fraud_utils_data import clean_data, prepare_data, scale_data, split_features_target
+from credit_fraud_utils_data import  prepare_data, scale_data, split_features_target
 import argparse
 import pandas as pd
 import pickle
@@ -24,7 +24,7 @@ def main(csv_path: str, model_path: str):
 
     data = pd.read_csv(csv_path)
 
-    data = clean_data(data)
+
     data = prepare_data(data)
     data, _ = scale_data(data, fit=False, scaler=scaler)
     x_data, y_data = split_features_target(data)

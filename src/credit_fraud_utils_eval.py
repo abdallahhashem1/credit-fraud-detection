@@ -17,7 +17,7 @@ def compute_pr_auc(y_true, y_proba):
 
 def find_best_threshold(y_true, y_proba):
 
-    precision, recall, thresholds = precision_recall_curve(y_true, y_proba)
+    precision, recall,  thresholds= precision_recall_curve(y_true, y_proba)
     precision, recall = precision[:-1], recall[:-1]
 
     f1_scores = 2 * (precision * recall) / (precision + recall + 1e-10)

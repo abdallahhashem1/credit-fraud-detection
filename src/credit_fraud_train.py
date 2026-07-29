@@ -6,7 +6,6 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.neural_network import MLPClassifier
 from credit_fraud_utils_eval import compute_metrics, compute_pr_auc, find_best_threshold
 from credit_fraud_utils_data import (
-    clean_data,
     load_data,
     prepare_data,
     resample_training_data,
@@ -38,9 +37,8 @@ def load_and_process(train_path: str, val_path: str):
     train_df = load_data(train_path)
     val_df = load_data(val_path)
 
-    train_df = clean_data(train_df)
+
     train_df = prepare_data(train_df)
-    val_df = clean_data(val_df)
     val_df = prepare_data(val_df)
 
     train_df, scaler = scale_data(train_df, fit=True)
